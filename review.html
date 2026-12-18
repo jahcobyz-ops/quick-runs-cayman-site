@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leave a Review | Quick Runs Cayman</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Share your Quick Runs Cayman experience on Google in one tap.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#CC2229; --red-dark:#A81B21; --black:#1A1A1A; --bg:#F9F6F1;
+    --white:#FFFFFF; --grey:#E5E5E5; --muted:#6B6B6B;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --bg:#141414; --white:#1F1F1F; --black:#F5F5F5; --grey:#2E2E2E; --muted:#A0A0A0;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141414; --white:#1F1F1F; --black:#F5F5F5; --grey:#2E2E2E; --muted:#A0A0A0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg); color:var(--black);
+    line-height:1.5; min-height:100vh;
+    padding:24px 16px 48px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  .brand{text-align:center;margin-bottom:24px}
+  .brand-mark{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:800;font-size:22px;color:var(--red);
+    letter-spacing:-0.02em;
+  }
+  .brand-mark svg{width:28px;height:28px}
+  .tag{color:var(--muted);font-size:13px;margin-top:4px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase}
+  .card{
+    background:var(--white);
+    border-radius:16px;
+    padding:28px 22px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.06),0 8px 24px rgba(0,0,0,0.04);
+  }
+  h1{
+    font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-0.02em;
+  }
+  .sub{color:var(--muted);font-size:15px;margin:0 0 24px}
+  label{
+    display:block;font-size:13px;font-weight:600;
+    margin-bottom:8px;color:var(--black);
+    text-transform:uppercase;letter-spacing:0.04em;
+  }
+  .field{margin-bottom:20px}
+  .stars{display:flex;gap:6px;margin-bottom:4px}
+  .star{
+    cursor:pointer;background:none;border:0;padding:4px;
+    color:var(--grey);transition:transform 0.1s,color 0.15s;
+  }
+  .star:hover{transform:scale(1.1)}
+  .star.on{color:#F5B800}
+  .star svg{width:36px;height:36px;display:block}
+  select,textarea{
+    width:100%;font-family:inherit;font-size:15px;
+    padding:12px 14px;border:1.5px solid var(--grey);
+    border-radius:10px;background:var(--bg);color:var(--black);
+    transition:border-color 0.15s;
+  }
+  select:focus,textarea:focus{outline:none;border-color:var(--red)}
+  textarea{resize:vertical;min-height:140px;line-height:1.55}
+  .btn{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--red);color:#fff;border:0;
+    padding:16px;border-radius:12px;
+    font-family:inherit;font-weight:700;font-size:16px;
+    cursor:pointer;transition:background 0.15s,transform 0.05s;
+    letter-spacing:-0.01em;
+  }
+  .btn:hover{background:var(--red-dark)}
+  .btn:active{transform:scale(0.99)}
+  .btn svg{width:18px;height:18px}
+  .btn-sec{
+    background:transparent;color:var(--black);
+    border:1.5px solid var(--grey);margin-top:10px;
+  }
+  .btn-sec:hover{background:var(--grey)}
+  .hint{
+    font-size:13px;color:var(--muted);
+    margin-top:14px;text-align:center;line-height:1.5;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:var(--black);color:var(--bg);
+    padding:12px 20px;border-radius:999px;
+    font-size:14px;font-weight:500;
+    opacity:0;transition:opacity 0.2s,transform 0.2s;
+    pointer-events:none;z-index:10;
+    box-shadow:0 8px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .steps{
+    display:flex;gap:8px;font-size:12px;color:var(--muted);
+    margin-top:18px;justify-content:center;flex-wrap:wrap;
+  }
+  .steps span{display:inline-flex;align-items:center;gap:4px}
+  .steps b{color:var(--red);font-weight:700}
+  .footer{text-align:center;margin-top:24px;font-size:13px;color:var(--muted)}
+  .footer a{color:var(--red);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M10 4l12 12-12 12" stroke="#CC2229" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4l12 12-12 12" stroke="#CC2229" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/></svg>
+      Quick Runs Cayman
+    </div>
+    <div class="tag">Reliable · Fast · Local</div>
+  </div>
+
+  <div class="card">
+    <h1>How did we do?</h1>
+    <p class="sub">Your review helps other people on-island find us. Tap submit and your words post straight to Google — edit anything first if you like.</p>
+
+    <div class="field">
+      <label>Your rating</label>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Star rating">
+        <button class="star on" data-v="1" aria-label="1 star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button class="star on" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button class="star on" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button class="star on" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+        <button class="star on" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="svc">What did we help with?</label>
+      <select id="svc">
+        <option value="transportation">Transportation / airport run</option>
+        <option value="grocery">Grocery shopping</option>
+        <option value="delivery">Delivery</option>
+        <option value="errands">Personal errands</option>
+        <option value="bills">Bill payments</option>
+        <option value="admin">Admin / scanning / printing</option>
+        <option value="permits">Work permit / immigration help</option>
+        <option value="licensing">Business / trade licensing</option>
+        <option value="other">Something else</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="body">Your review (edit if you'd like)</label>
+      <textarea id="body"></textarea>
+    </div>
+
+    <button class="btn" id="go">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Copy &amp; post to Google
+    </button>
+    <button class="btn btn-sec" id="copy">Just copy the text</button>
+
+    <div class="steps">
+      <span><b>1.</b> Tap submit</span>
+      <span><b>2.</b> Paste on Google</span>
+      <span><b>3.</b> Post 🎉</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    Thank you for choosing <a href="https://quickruns.ky" target="_blank" rel="noopener">quickruns.ky</a>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied — paste on Google</div>
+
+<script>
+  // Direct link to the Quick Runs Cayman Google review box
+  const REVIEW_URL = 'https://g.page/r/CThuo88v6dZ7EBM/review';
+
+  const TEMPLATES = {
+    transportation: "Quick Runs Cayman got me where I needed to be on time and stress-free. The driver was professional, the ride was comfortable, and booking took seconds over WhatsApp. Easily the most reliable transport service I've used on the island.",
+    grocery: "Quick Runs Cayman handled my grocery run perfectly. Everything was picked out exactly how I wanted, delivered fast, and the communication was great throughout. Saved me hours — highly recommend.",
+    delivery: "Fast, reliable delivery from Quick Runs Cayman. One message and they were on it — picked up and dropped off exactly when they said they would. Great local service.",
+    errands: "Quick Runs Cayman took care of my errands so I didn't have to. Friendly, efficient, and trustworthy — they handled everything on the list without a hitch. Will definitely use them again.",
+    bills: "Quick Runs Cayman made paying my bills painless. They handled the whole run, sent me confirmation, and saved me a trip across the island. Super convenient.",
+    admin: "Quick Runs Cayman helped me with scanning and document work and did it fast. Professional, detail-oriented, and so much easier than doing it myself. A real time-saver.",
+    permits: "Quick Runs Cayman walked me through the work permit process and handled the paperwork without any stress on my end. Knowledgeable, patient, and got it done. Highly recommend for anyone navigating immigration here.",
+    licensing: "Quick Runs Cayman made the business licensing process simple. They knew exactly what forms were needed, handled the submissions, and kept me updated. Took a huge weight off my plate.",
+    other: "Quick Runs Cayman came through for me. Professional, quick, and genuinely helpful — exactly the kind of local service the island needs. Will be using them again."
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const stars = $('stars');
+  const body = $('body');
+  const svc = $('svc');
+  const toast = $('toast');
+  let rating = 5;
+  let userEdited = false;
+
+  // Render template unless the user has edited
+  function fill(){
+    if(userEdited) return;
+    body.value = TEMPLATES[svc.value] || TEMPLATES.other;
+  }
+  fill();
+
+  body.addEventListener('input', () => { userEdited = true; });
+  svc.addEventListener('change', () => {
+    if(!userEdited || confirm('Replace your edited text with the suggested one for this service?')){
+      userEdited = false; fill();
+    }
+  });
+
+  stars.addEventListener('click', (e) => {
+    const btn = e.target.closest('.star');
+    if(!btn) return;
+    rating = parseInt(btn.dataset.v, 10);
+    [...stars.children].forEach((s,i) => s.classList.toggle('on', i < rating));
+  });
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  async function copyText(){
+    const text = body.value.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      // Fallback for older browsers
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); document.body.removeChild(ta); return true; }
+      catch(e){ document.body.removeChild(ta); return false; }
+    }
+  }
+
+  $('copy').addEventListener('click', async () => {
+    const ok = await copyText();
+    showToast(ok ? 'Copied to your clipboard' : "Couldn't copy — please select & copy manually");
+  });
+
+  $('go').addEventListener('click', async () => {
+    const ok = await copyText();
+    showToast(ok ? 'Copied — opening Google…' : 'Opening Google — paste your review there');
+    setTimeout(() => { window.open(REVIEW_URL, '_blank', 'noopener'); }, 600);
+  });
+</script>
+</body>
+</html>
